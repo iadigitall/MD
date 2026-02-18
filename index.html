@@ -418,7 +418,6 @@
                 </div>
             </div>
             
-            <!-- Novo Campo de Observação Adicional -->
             <div class="flex flex-col gap-3 w-full">
                 <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-2"><i data-lucide="info" class="w-4 h-4"></i> Observações Adicionais</label>
                 <textarea id="obs-final" class="glass rounded-2xl p-4 text-sm min-h-[80px] w-full" placeholder="Caso tenha algo mais para anotar, escreva aqui..."></textarea>
@@ -494,8 +493,6 @@
         <p><strong>Pontos Positivos:</strong></p><div style="border: 1px solid black; min-height: 40px; padding: 5px;" id="print-pontos-pos"></div>
         <p><strong>Não Conformidades:</strong></p><div style="border: 1px solid black; min-height: 40px; padding: 5px;" id="print-nao-conf"></div>
         <p><strong>Ações Recomendadas:</strong></p><div style="border: 1px solid black; min-height: 40px; padding: 5px;" id="print-acoes-corr"></div>
-        
-        <!-- Observação Final na Impressão -->
         <p><strong>Observações Adicionais:</strong></p><div style="border: 1px solid black; min-height: 40px; padding: 5px;" id="print-obs-final"></div>
 
         <div class="signature-box"><div class="sig-container"><div class="sig-line"></div><p>Contratada</p></div><div class="sig-container"><div class="sig-line"></div><p>Contratante</p></div></div>
@@ -553,7 +550,8 @@
 
             // Automação Seção Corretiva
             if (section === 'corretiva' && index === 2) { // Item 3: Conclusão em até 5 dias
-                if (value === true) {
+                // Alterado para disparar quando a resposta for NÃO (value === false)
+                if (value === false) { 
                     obsField.value = "CONFORME O TR 269/2025 PARÁGRAFO 8.2 QUE APLICA A VIGENTE PENALIDADE ARBITRADA.";
                     obsField.classList.add('text-red-500', 'font-black');
                 } else {
